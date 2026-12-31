@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/noto-sans-devanagari';
+
+@theme {
+  --font-sans: 'Outfit Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+  --color-ink: #1d1814;
+  --color-mute: #6d645c;
+  --color-line: #ebe4dd;
+  --color-ground: #f5f2ef;
+  --color-sunk: #f7f4f1;
+  --color-brand: #f4590b;
+  --color-ember: #c23f00;
+  --color-amber: #ffb020;
+  --color-peach: #ffeadd;
+  --color-good: #177a43;
+  --color-goodbg: #e3f4ea;
+  --color-bad: #bf2626;
+  --color-badbg: #fde8e6;
+  --color-warn: #8a5300;
+  --color-warnbg: #fff1d6;
+  --radius-card: 26px;
+  --shadow-card: 0 1px 1px rgb(60 35 15 / 0.03), 0 10px 30px -18px rgb(90 50 20 / 0.22);
+  --shadow-lift: 0 18px 50px -20px rgb(90 50 20 / 0.38);
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
+  body { @apply bg-ground text-ink font-sans antialiased; font-size: 16px; line-height: 1.45; }
+  button, [role='button'], a, label { touch-action: manipulation; }
+  button:not(:disabled), select, [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  ::selection { background: #ffd2b5; }
+  /* Grid cells may shrink, so a wide scroller never stretches the page. */
+  .grid > * { min-width: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.55; }
+}
+
+/* Unfinished work is always drawn as hatching: progress bars, budgets, the building. */
+@utility hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--hatch, #e2d8cf) 0 1.5px, transparent 1.5px 7px);
+}
+@utility warmth {
+  background: linear-gradient(200deg, #ffdcc6 0%, #fbeee5 34%, var(--color-ground) 68%);
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility field {
+  @apply w-full h-13 rounded-2xl bg-sunk border border-line px-4 text-base text-ink placeholder:text-mute/70 focus:border-brand focus:bg-white focus:outline-none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; font-size: 11pt; }
+  .no-print { display: none !important; }
+  .print-flat { box-shadow: none !important; border: 1px solid #ddd; }
+}
